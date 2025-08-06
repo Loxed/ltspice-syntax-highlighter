@@ -1,0 +1,74 @@
+{
+  "name": "ltspice-syntax",
+  "displayName": "LTspice Syntax Highlighter",
+  "description": "Syntax highlighting for LTspice files (.asc, .lib, .asy) with theme support",
+  "version": "1.0.0",
+  "publisher": "Chaotics Lab",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ltspice-community/vscode-ltspice-syntax.git"
+  },
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ltspice",
+    "spice",
+    "circuit",
+    "simulation",
+    "electronics"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ltspice-schematic",
+        "aliases": ["LTspice Schematic", "ltspice-asc"],
+        "extensions": [".asc"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ltspice-library",
+        "aliases": ["LTspice Library", "ltspice-lib"],
+        "extensions": [".lib"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ltspice-symbol",
+        "aliases": ["LTspice Symbol", "ltspice-asy"],
+        "extensions": [".asy"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ltspice-subcircuit",
+        "aliases": ["LTspice Subcircuit", "ltspice-sub"],
+        "extensions": [".sub"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ltspice-schematic",
+        "scopeName": "source.ltspice.schematic",
+        "path": "./syntaxes/ltspice-schematic.tmLanguage.json"
+      },
+      {
+        "language": "ltspice-library",
+        "scopeName": "source.ltspice.library",
+        "path": "./syntaxes/ltspice-library.tmLanguage.json"
+      },
+      {
+        "language": "ltspice-symbol",
+        "scopeName": "source.ltspice.symbol",
+        "path": "./syntaxes/ltspice-symbol.tmLanguage.json"
+      },
+      {
+        "language": "ltspice-subcircuit",
+        "scopeName": "source.ltspice.subcircuit",
+        "path": "./syntaxes/ltspice-subcircuit.tmLanguage.json"
+      }
+    ]
+  }
+}

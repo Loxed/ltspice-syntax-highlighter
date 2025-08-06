@@ -1,0 +1,125 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "LTspice Library",
+  "scopeName": "source.ltspice.library",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#model_definitions"
+    },
+    {
+      "include": "#subcircuit_definitions"
+    },
+    {
+      "include": "#parameters"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#parameter_assignments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.ltspice",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.asterisk.ltspice",
+          "match": "\\*.*$"
+        }
+      ]
+    },
+    "model_definitions": {
+      "patterns": [
+        {
+          "name": "keyword.control.model.ltspice",
+          "match": "(?i)^\\.MODEL\\b",
+          "captures": {
+            "0": {
+              "name": "keyword.control.model.ltspice"
+            }
+          }
+        },
+        {
+          "name": "entity.name.type.model.ltspice",
+          "match": "(?i)\\b(D|NPN|PNP|NMOS|PMOS|NJF|PJF|SW|CSW|VSWITCH|ISWITCH|RES|CAP|IND)\\b"
+        }
+      ]
+    },
+    "subcircuit_definitions": {
+      "patterns": [
+        {
+          "name": "keyword.control.subcircuit.ltspice",
+          "match": "(?i)^\\.SUBCKT\\b"
+        },
+        {
+          "name": "keyword.control.ends.ltspice",
+          "match": "(?i)^\\.ENDS\\b"
+        }
+      ]
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "name": "variable.parameter.ltspice",
+          "match": "(?i)\\b(IS|RS|N|TT|CJO|VJ|M|EG|XTI|KF|AF|FC|BV|IBV|TNOM|VTO|KP|GAMMA|PHI|LAMBDA|RD|RS|CBD|CBS|IS|PB|CGSO|CGDO|CGBO|RSH|CJ|MJ|CJSW|MJSW|JS|TOX|NSUB|NSS|NFS|TPG|XJ|LD|UO|UCRIT|UEXP|UTRA|VMAX|NEFF|XQC|KF|AF|DELTA|THETA|ETA|KAPPA|TNOM)\\b"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.ltspice",
+          "match": "(?i)\\.(PARAM|INCLUDE|LIB|FUNC|GLOBAL|TEMP|OPTIONS|NODESET|IC)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ltspice",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ltspice",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "string.quoted.docstring.ltspice",
+          "match": "\\b-?\\d*\\.?\\d+([eE][+-]?\\d+)?[a-zA-Z]*\\b"
+        }
+      ]
+    },
+    "parameter_assignments": {
+      "patterns": [
+        {
+          "name": "keyword.other.params.ltspice",
+          "match": "(?i)\\bPARAMS:\\s*"
+        },
+        {
+          "name": "variable.parameter.assignment.ltspice",
+          "match": "(?i)\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*="
+        }
+      ]
+    }
+  }
+}

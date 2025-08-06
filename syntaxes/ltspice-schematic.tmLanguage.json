@@ -1,0 +1,157 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "LTspice Schematic",
+  "scopeName": "source.ltspice.schematic",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#components"
+    },
+    {
+      "include": "#wires"
+    },
+    {
+      "include": "#text"
+    },
+    {
+      "include": "#coordinates"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#parameters"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.ltspice",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.asterisk.ltspice",
+          "match": "\\*.*$"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.ltspice",
+          "match": "(?i)\\b(VERSION|SHEET|WIRE|FLAG|SYMBOL|SYMATTR|WINDOW|TEXT)\\b"
+        },
+        {
+          "name": "keyword.control.analysis.ltspice",
+          "match": "(?i)\\.(AC|DC|TRAN|OP|FOUR|NOISE|STEP|PARAM|INCLUDE|LIB|MODEL|SUBCKT|ENDS)\\b"
+        }
+      ]
+    },
+    "components": {
+      "patterns": [
+        {
+          "name": "entity.name.type.component.ltspice",
+          "match": "(?i)\\b(res|cap|ind|voltage|current|diode|npn|pnp|nmos|pmos|njf|pjf|sw|csw|vsw|isw)\\b"
+        },
+        {
+          "name": "entity.name.type.source.ltspice",
+          "match": "(?i)\\b(SINE|PULSE|EXP|SFFM|PWL|DC|AC)\\b"
+        }
+      ]
+    },
+    "wires": {
+      "patterns": [
+        {
+          "name": "markup.underline.wire.ltspice",
+          "match": "(?i)^WIRE\\s+.*$"
+        }
+      ]
+    },
+    "text": {
+      "patterns": [
+        {
+          "name": "string.unquoted.text.ltspice",
+          "match": "(?i)^TEXT\\s+.*$"
+        }
+      ]
+    },
+    "coordinates": {
+      "patterns": [
+        {
+          "name": "constant.numeric.coordinate.ltspice",
+          "match": "\\b-?\\d+\\s+-?\\d+\\b"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "support.type.property-name.ltspice",
+          "match": "(?i)^(SYMATTR|PINATTR)\\b"
+        },
+        {
+          "name": "variable.parameter.attribute.ltspice",
+          "match": "(?i)\\b(InstName|Value|Value2|SpiceLine|SpiceLine2|Description|ModelFile|Prefix|Type|SpiceModel)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ltspice",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ltspice",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.ltspice",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ltspice",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "string.quoted.docstring.ltspice",
+          "match": "\\b-?\\d*\\.?\\d+([eE][+-]?\\d+)?[a-zA-Z]*\\b"
+        }
+      ]
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "name": "keyword.other.params.ltspice",
+          "match": "(?i)\\bPARAMS:\\s*"
+        },
+        {
+          "name": "variable.parameter.assignment.ltspice",
+          "match": "(?i)\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*="
+        }
+      ]
+    }
+  }
+}

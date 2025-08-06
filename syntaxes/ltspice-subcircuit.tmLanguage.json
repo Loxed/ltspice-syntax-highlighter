@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "LTspice Subcircuit",
+  "scopeName": "source.ltspice.subcircuit",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#subcircuit_definition"
+    },
+    {
+      "include": "#components"
+    },
+    {
+      "include": "#model_calls"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#parameters"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.ltspice",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.asterisk.ltspice",
+          "match": "\\*.*$"
+        }
+      ]
+    },
+    "subcircuit_definition": {
+      "patterns": [
+        {
+          "name": "keyword.control.subcircuit.ltspice",
+          "match": "(?i)^\\.SUBCKT\\b"
+        },
+        {
+          "name": "keyword.control.ends.ltspice",
+          "match": "(?i)^\\.ENDS\\b"
+        }
+      ]
+    },
+    "components": {
+      "patterns": [
+        {
+          "name": "entity.name.type.component.ltspice",
+          "match": "(?i)^[RLCVIGEFHKQSTUWXY]\\w*\\b"
+        }
+      ]
+    },
+    "model_calls": {
+      "patterns": [
+        {
+          "name": "entity.name.function.model.ltspice",
+          "match": "(?i)\\b[A-Z]\\w*(?=\\s*\\()"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.ltspice",
+          "match": "(?i)\\.(PARAM|INCLUDE|LIB|MODEL|FUNC|GLOBAL|TEMP|OPTIONS|NODESET|IC)\\b"
+        }
+      ]
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "name": "keyword.other.params.ltspice",
+          "match": "(?i)\\bPARAMS:\\s*"
+        },
+        {
+          "name": "variable.parameter.assignment.ltspice",
+          "match": "(?i)\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*="
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ltspice",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ltspice",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "string.quoted.docstring.ltspice",
+          "match": "\\b-?\\d*\\.?\\d+([eE][+-]?\\d+)?[a-zA-Z]*\\b"
+        }
+      ]
+    }
+  }
+}

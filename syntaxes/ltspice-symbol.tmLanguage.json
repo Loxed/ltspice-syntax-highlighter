@@ -1,0 +1,127 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "LTspice Symbol",
+  "scopeName": "source.ltspice.symbol",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#version"
+    },
+    {
+      "include": "#symbol_type"
+    },
+    {
+      "include": "#drawing_commands"
+    },
+    {
+      "include": "#pins"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#coordinates"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.ltspice",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.asterisk.ltspice",
+          "match": "\\*.*$"
+        }
+      ]
+    },
+    "version": {
+      "patterns": [
+        {
+          "name": "keyword.control.version.ltspice",
+          "match": "(?i)^Version\\s+\\d+"
+        }
+      ]
+    },
+    "symbol_type": {
+      "patterns": [
+        {
+          "name": "keyword.control.symboltype.ltspice",
+          "match": "(?i)^SymbolType\\s+(CELL|BLOCK)\\b"
+        }
+      ]
+    },
+    "drawing_commands": {
+      "patterns": [
+        {
+          "name": "keyword.control.drawing.ltspice",
+          "match": "(?i)^(LINE|RECTANGLE|CIRCLE|ARC|TEXT|WINDOW)\\b"
+        }
+      ]
+    },
+    "pins": {
+      "patterns": [
+        {
+          "name": "entity.name.function.pin.ltspice",
+          "match": "(?i)^PIN\\b"
+        },
+        {
+          "name": "variable.parameter.pinattr.ltspice",
+          "match": "(?i)^PINATTR\\s+(PinName|SpiceOrder)\\b"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "support.type.property-name.ltspice",
+          "match": "(?i)^(SYMATTR|PINATTR)\\b"
+        },
+        {
+          "name": "variable.parameter.symattr.ltspice",
+          "match": "(?i)\\b(Prefix|Value|Description|ModelFile|SpiceModel|Value2|SpiceLine|SpiceLine2|PinName|SpiceOrder)\\b"
+        }
+      ]
+    },
+    "coordinates": {
+      "patterns": [
+        {
+          "name": "constant.numeric.coordinate.ltspice",
+          "match": "\\b-?\\d+\\s+-?\\d+\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ltspice",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ltspice",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "string.quoted.docstring.ltspice",
+          "match": "\\b-?\\d*\\.?\\d+([eE][+-]?\\d+)?\\b"
+        }
+      ]
+    }
+  }
+}
